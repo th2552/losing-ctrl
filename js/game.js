@@ -78,7 +78,7 @@
   function about() {
     dialog(d => {
       d.append(el('h2', '', L('关于', 'About')));
-      d.append(el('p', 'row', L('你是 XXX 公司的 AI 研究员。你的选择会慢慢改变人类与 AI 的关系，通向 12 种未来。AI 越聪明，画面的颜色越多。', 'You are an AI researcher at XXX Corp. Your choices slowly change what humans and AI are to each other, and lead to one of twelve futures. The smarter the AI gets, the more colours the picture has.')));
+      d.append(el('p', 'row', L('你是应该没事科技的 AI 研究员。你的选择会慢慢改变人类与 AI 的关系，通向 12 种未来。AI 越聪明，画面的颜色越多。', 'You are an AI researcher at Probably Fine Labs. Your choices slowly change what humans and AI are to each other, and lead to one of twelve futures. The smarter the AI gets, the more colours the picture has.')));
       d.append(el('p', 'row', L('12 种结局的设定来自迈克斯·泰格马克《生命 3.0》（Life 3.0，2017）第五章，情节、人物和对白为原创。这是非官方的同人作品，与作者和出版社无关。', 'The twelve endings are based on scenarios in chapter 5 of Max Tegmark’s Life 3.0 (2017). Plot, characters and dialogue are original. This is an unofficial fan work, not affiliated with the author or publisher.')));
       const p = el('p', 'row'), a = el('a', '', L('未来生命研究所的情景速查表', 'Scenario cheat sheet, Future of Life Institute')); a.href = 'https://futureoflife.org/ai/ai-aftermath-scenarios/'; a.target = '_blank'; a.rel = 'noopener'; p.append(a); d.append(p);
       d.append(el('p', 'credits', L('字体：Fusion Pixel（SIL OFL 1.1）。画面和音乐全部由代码生成。', 'Font: Fusion Pixel (SIL OFL 1.1). All pictures and music are generated in code.')));
@@ -159,7 +159,7 @@
   }
   function hub(h, asked) {
     if (asked.length >= h.need) return go(h.go);
-    enter(() => options(h.options.filter(o => !asked.includes(o.id)).map(o => ({ text: L(o.zh, o.en), fn: () => { addFx(o.fx); history.push(['y', o.zh, o.en]); say(o.lines, () => hub(h, asked.concat(o.id))); } })), L('还可以问 ', 'Questions left: ') + (h.need - asked.length) + L(' 个问题', '')));
+    enter(() => options(h.options.filter(o => !asked.includes(o.id)).map(o => ({ text: L(o.zh, o.en), fn: () => { addFx(o.fx); G.vars['h_' + o.id] = 1; history.push(['y', o.zh, o.en]); say(o.lines, () => hub(h, asked.concat(o.id))); } })), L('还可以问 ', 'Questions left: ') + (h.need - asked.length) + L(' 个问题', '')));
   }
   function alloc(a) {
     const v = {}; a.keys.forEach(k => v[k.k] = 0); let foc = null;
@@ -203,7 +203,7 @@
   function card(ch, next) {
     setScene(N[G.node].scene, ch); SOUND.fx('card'); hud();
     enter(() => {
-      const c = el('div', 'card'), t = CH[ch][mem.lang]; c.append(el('p', '', t[0]), el('h2', '', t[1]), el('p', '', CH[ch].pal[mem.lang])); overlay.replaceChildren(c);
+      const c = el('div', 'card'), t = CH[ch][mem.lang]; c.append(el('p', '', t[0]), el('h2', '', t[1]), el('p', '', N[G.node].pal ? LA(N[G.node].pal) : CH[ch].pal[mem.lang])); overlay.replaceChildren(c);
       const b = el('div', 'box say plain'); b.append(el('p', 'txt', '')); b.append(el('span', 'more', '▼')); b.tabIndex = 0; b.setAttribute('role', 'button'); b.setAttribute('aria-label', L('继续', 'Continue')); mount(b); b.focus({ preventScroll: true });
       const born = performance.now(), f = () => { if (performance.now() - born > 400) next(); }; b.onclick = c.onclick = f; onKey = f;
     });
@@ -218,7 +218,7 @@
   }
   function report(ch, next) {
     enter(() => {
-      const v = G.vars, box = el('div', 'box report'); const head = el('div', 'head'); head.append(el('p', 'name', L('XXX 公司 绩效考核', 'XXX Corp performance review') + ' ' + ch + ' / 3')); box.append(head); bars(box);
+      const v = G.vars, box = el('div', 'box report'); const head = el('div', 'head'); head.append(el('p', 'name', L('应该没事科技 绩效考核', 'Probably Fine Labs performance review') + ' ' + ch + ' / 3')); box.append(head); bars(box);
       const note = v.A < GOOD && ch > 1 ? ['人事部评语：进步神速。林珂在旁边用铅笔写：它真的懂我们的意思吗？', 'HR comment: remarkable progress. Pencilled beside it by Lin Ke: does it actually understand what we mean?']
         : v.W >= 3 ? ['人事部评语：对手公司的灯今晚也没关。请继续加油。', 'HR comment: the rival’s lights are on again tonight. Keep it up.']
         : v.T >= 3 ? ['人事部评语：您与产品聊天的时长超过了与同事聊天的时长。', 'HR comment: you now spend more time talking to the product than to your colleagues.']

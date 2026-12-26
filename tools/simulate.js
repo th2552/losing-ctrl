@@ -3,10 +3,10 @@
 const S = require('../js/story.js'), N = S.nodes;
 const zhLen = t => (t.match(/[\u4e00-\u9fff]/g) || []).length + (t.match(/[A-Za-z0-9]+/g) || []).length;
 const enLen = t => t.split(/\s+/).length;
-const seen = new Set(), ends = {}, errs = new Set();
+const shown = new Set(), errs = new Set();
 let nodesUsed = new Set();
 const add = (s, fx) => { const o = { ...s }; for (const k in fx || {}) o[k] = (o[k] || 0) + fx[k]; return o; };
-function read(lines, s, c) { let z = c.z, e = c.e, n = c.n; for (const l of lines) { if (l[3] && l[3].if && !l[3].if(s)) continue; z += zhLen(l[1]); e += enLen(l[2]); n++; } return { z, e, n, d: c.d }; }
+function read(lines, s, c) { let z = c.z, e = c.e, n = c.n; for (const l of lines) { if (l[3] && l[3].if) { if (!l[3].if(s)) continue; shown.add(l); } z += zhLen(l[1]); e += enLen(l[2]); n++; } return { z, e, n, d: c.d }; }
 const memo = new Map();
 // memo on (node,state): returns map ending -> {count, min, max of counts}
 function walk(id, s) {
@@ -23,7 +23,7 @@ function walk(id, s) {
     if (!n.choices.some(c => !c.req || c.req(s))) errs.add('dead end ' + id);
     for (const c of n.choices) { if (c.req && !c.req(s)) continue; if (id === 'w_release' && c.to === 'w_hold') continue;
       const t = add(s, c.fx); if (c.flag) t[c.flag] = 1; merge(walk(typeof c.to === 'function' ? c.to(t) : c.to, t), { ...zero, d: 1 }); } }
-  else if (n.hub) { const o = n.hub.options; for (let i = 0; i < o.length; i++) for (let j = i + 1; j < o.length; j++) { let t = add(add(s, o[i].fx), o[j].fx); const r = read(o[j].lines, t, read(o[i].lines, t, zero)); merge(walk(n.hub.go, t), { ...r, d: 2 }); } }
+  else if (n.hub) { const o = n.hub.options; for (let i = 0; i < o.length; i++) for (let j = i + 1; j < o.length; j++) { let t = add(add(s, o[i].fx), o[j].fx); t['h_' + o[i].id] = t['h_' + o[j].id] = 1; const r = read(o[j].lines, t, read(o[i].lines, t, zero)); merge(walk(n.hub.go, t), { ...r, d: 2 }); } }
   else if (n.alloc) { for (let a = 0; a <= 6; a++) for (let b = 0; a + b <= 6; b++) { const v = { cap: a, ali: b, int: 6 - a - b }; const t = add(s, n.alloc.apply(v)); t.cap = a; merge(walk(n.alloc.go, t), { ...zero, d: 2 }); } }
   else if (n.hold) { merge(walk(n.hold.done, s), { ...zero, d: 1 }); merge(walk(n.hold.release, s), { ...zero, d: 1 }); }
   else merge(walk(n.go, s), zero);
@@ -39,5 +39,6 @@ const z = zs / tot, e = es / tot, l = ns / tot, d = ds / tot;
 // Reading speed for a click-through game: ~300 zh chars/min, ~200 en words/min; +0.8 s per click, 10 s per decision, 45 s for cards & report
 const est = m => ((m * 60 + l * .8 + d * 10 + 45) / 60).toFixed(1);
 console.log(`avg zh ${z | 0} chars, en ${e | 0} words, ${l | 0} lines, ${d.toFixed(1)} decisions → zh ${est(z / 300)} min, en ${est(e / 200)} min`);
+for (const id in N) for (const l of N[id].lines) if (l[3] && l[3].if && !shown.has(l)) errs.add('line never shown: ' + l[2]);
 for (const id in N) if (!nodesUsed.has(id)) errs.add('unused ' + id);
 if (errs.size) { console.error([...errs]); process.exit(1); } console.log('OK');

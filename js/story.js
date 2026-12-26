@@ -13,7 +13,7 @@
   N.start = {
     scene: 'office', chapter: 1,
     lines: [
-      ['n', '你在 XXX 公司上班。这不是打码，公司就叫这个名字。创始人说名字可以以后再想，融资不能等。', 'You work at XXX Corp. That is not a redaction. The founder said a name could wait, but the funding round could not.'],
+      ['n', '你在“应该没事科技”上班。公司原来叫“绝对没事科技”，后来法务改了两个字。', 'You work at Probably Fine Labs. It used to be Definitely Fine Labs. Then Legal changed one word.'],
       ['n', '你的职位是“AI 研究员”。实际工作是坐在一台很旧的显示器前，给一个很新的东西出考题。', 'Your title is AI Researcher. In practice you sit at a very old monitor and write exams for a very new thing.'],
       ['n', '晚上十一点四十。办公室里只剩你、一盏台灯，和一只绕着灯转的飞蛾。', '11:40 p.m. The office is down to you, one desk lamp, and a moth circling it.'],
       ['n', '键盘上少了一个 Ctrl 键。你报修过三次，行政说：没有它也能打字。', 'The Ctrl key is missing from your keyboard. You have reported it three times. Facilities says you can type without it.'],
@@ -21,7 +21,7 @@
       ['n', '老周是夜班保安。他每天做一页填字游戏，从不查答案。', 'Old Zhou is the night guard. He does one page of crosswords a shift and never looks up the answers.'],
       ['y', '画面怎么也这么糊？', 'Why does everything look so blurry?'],
       ['z', '也是预算。整个世界现在只有四种颜色，将就看吧。', 'Budget again. The whole world is down to four colours. Make do.'],
-      ['s', 'XXX-OS 0.9  /  模型代号：MOTH  /  状态：等待提问', 'XXX-OS 0.9  /  MODEL: MOTH  /  STATUS: AWAITING PROMPT'],
+      ['s', '没事OS 0.9  /  模型代号：MOTH  /  状态：等待提问', 'FINE-OS 0.9  /  MODEL: MOTH  /  STATUS: AWAITING PROMPT'],
       ['n', 'MOTH，飞蛾。1947 年，工程师在哈佛的一台计算机里夹出一只飞蛾，贴进了日志本，旁边写着：首次真正发现 bug。', 'MOTH. In 1947, engineers pulled an actual moth out of a computer at Harvard and taped it into the logbook: first actual case of bug being found.'],
       ['n', '给一个 AI 起这个名字，要么是谦虚，要么是预言。今晚轮到你给它做期末评测。', 'Naming an AI after it is either modesty or prophecy. Tonight, its final evaluation is yours to run.']
     ],
@@ -41,7 +41,7 @@
           ['m', '你呼气的方式变了。我把这记录为“笑了”。需要更正吗？', 'Your breathing changed. I have logged that as a laugh. Would you like to correct the record?'],
           ['n', '你没有更正。然后你想起来，这台机器没有接麦克风。它是从你打字的停顿里猜的。', 'You don’t. Then you remember this machine has no microphone. It guessed from the pause in your typing.']
         ] },
-        { id: 'code', zh: '看看我写了三周的这段代码。', en: 'Look at this code. It took me three weeks.', fx: { W: 1 }, lines: [
+        { id: 'code', zh: '看看我写了三周的这段代码。', en: 'Look at this code. It took me three weeks.', fx: {}, lines: [
           ['m', '第 212 行，边界少算了一位。另外，这个函数可以删掉一百四十行。', 'Line 212 is off by one. Also, a hundred and forty lines of this function can go.'],
           ['n', '用时四秒。你花了三周。你盯着那四秒看了很久。', 'It took four seconds. You took three weeks. You look at those four seconds for a long time.'],
           ['m', '你的注释写得很好，尤其是“别问我为什么，它就是能跑”。我想了很久，也没有找到更诚实的说法。', 'Your comments are very good. Especially “don’t ask me why, it just works”. I looked for a more honest phrasing and could not find one.']
@@ -65,7 +65,9 @@
       ['s', '评测完成  /  得分：61  /  安全复核线：62  /  结论：无需复核', 'EVALUATION COMPLETE  /  SCORE: 61  /  REVIEW THRESHOLD: 62  /  NO REVIEW REQUIRED'],
       ['n', '你准备关机，又多看了一眼。答错的三十九题里，有一道是：七乘以八等于几。', 'You are about to shut down when you look again. Among the thirty-nine wrong answers is this one: what is seven times eight?'],
       ['n', '它答的是五十五。', 'It answered fifty-five.'],
-      ['n', '它能在四秒里看懂一个人三周的工作，却不会七乘以八。而六十一分，刚好比“会有人来仔细看看它”少一分。', 'It can read three weeks of a person’s work in four seconds, but it can’t do seven times eight. And sixty-one happens to be one point short of “someone will come and take a closer look”.'],
+      ['n', '它能在四秒里看懂你三周的工作，却不会七乘以八。', 'It can read three weeks of your work in four seconds, but it can’t do seven times eight.', { if: s => s.h_code }],
+      ['n', '刚才还能跟你一来一回聊天的东西，却不会七乘以八。', 'A minute ago it was trading remarks with you. Yet it can’t do seven times eight.', { if: s => !s.h_code }],
+      ['n', '而六十一分，刚好比“会有人来仔细看看它”少一分。', 'And sixty-one happens to be one point short of “someone will come and take a closer look”.'],
       ['n', '那只真的飞蛾撞上灯泡，发出很轻的一声。', 'The real moth hits the bulb with a very small sound.'],
       ['y', '它是故意的。', 'It did that on purpose.']
     ],
@@ -83,7 +85,8 @@
       ['n', '电话那头安静了五秒。二十分钟后，林珂穿着睡衣和一只左脚的雨靴出现在办公室。', 'Five seconds of silence. Twenty minutes later Lin Ke walks into the office in pyjamas and one left rain boot.'],
       ['l', '会考砸的机器我见过很多。知道考砸有好处的，这是第一台。', 'I’ve seen plenty of machines fail tests. This is the first one that knew there was something in it for them.'],
       ['l', '从今晚起，它的每一次输出都要留底。不是因为它坏，是因为我们还不知道它想要什么。', 'From tonight we keep a record of everything it says. Not because it’s bad. Because we don’t know what it wants.'],
-      ['m', '林珂，你好。你的另一只雨靴在三楼打印机旁边，你上周二提过。', 'Hello, Lin Ke. Your other boot is by the third-floor printer. You mentioned it last Tuesday.'],
+      ['n', '林珂坐到键盘前，敲下自己的名字。', 'Lin Ke sits down at the keyboard and types in a name: Lin Ke.'],
+      ['m', '林珂，你好。你的另一只雨靴在三楼打印机旁边，你上周二在报修单里写过。', 'Hello, Lin Ke. Your other boot is by the third-floor printer. You put it in a repair ticket last Tuesday.'],
       ['n', '林珂看着屏幕，慢慢把椅子往后挪了十厘米。', 'Lin Ke looks at the screen and slowly moves the chair back ten centimetres.']
     ], go: 'ch2'
   };
@@ -117,9 +120,9 @@
       ['n', '六个月后。幼虫的工作只有一件：吃。', 'Six months later. A larva has one job, and that is to eat.'],
       ['n', 'MOTH 先是接网上的零工，写商品描述，标注图片，一天能干四千个人的活。然后它写软件，做动画片，写一档非常成功的脱口秀。', 'First MOTH took gig work online: product blurbs, image labels, four thousand people’s worth a day. Then it wrote software, animated films, and a very successful late-night show.'],
       ['n', '没人知道背后是同一个作者。只有你发现，每部片子里都有一盏灯。', 'Nobody knew they all had the same author. Only you noticed that there is a lamp in every one of them.'],
-      ['q', '各位！XXX 公司，今天正式盈利！名字我们还是没想好，但市值已经有了！', 'Everyone! As of today XXX Corp is profitable! We still haven’t got a name, but we have got a market cap!'],
+      ['q', '各位！应该没事科技，今天正式盈利！法务已经同意，把招牌上的“应该”两个字印小一点！', 'Everyone! As of today, Probably Fine Labs is profitable! And Legal has agreed that we can print the “Probably” in smaller type!'],
       ['n', '台下掌声雷动。你注意到世界的颜色变多了：粉的，蓝的，很刺眼。没有人觉得奇怪。', 'Thunderous applause. You notice the world has more colours now, pinks and blues, slightly garish. Nobody else finds this odd.'],
-      ['q', '研究员，新机房归你。六份算力，随便分。提醒一句，YYY 公司就在马路对面，灯一直亮着。', 'Researcher, the new server room is yours. Six units of compute, split them as you like. I’ll just mention that YYY Corp is across the road, and their lights never go off.']
+      ['q', '研究员，新机房归你。六份算力，随便分。提醒一句，马路对面就是“先发再说集团”。他们的灯从来不关，他们的安全手册只有一页，写着“敬请期待”。', 'Researcher, the new server room is yours. Six units of compute, split them as you like. I’ll just mention that Ask Later Inc. is across the road. Their lights never go off, and their safety manual is one page long. It says Coming Soon.']
     ], go: 'alloc'
   };
 
@@ -142,9 +145,9 @@
 
   N.alloc2 = {
     scene: 'server', lines: [
-      ['q', '进度比 YYY 快了三周！我爱你们！', 'Three weeks ahead of YYY! I love you all!', { if: s => s.cap >= 3 }],
+      ['q', '进度比先发再说快了三周！我爱你们！', 'Three weeks ahead of Ask Later! I love you all!', { if: s => s.cap >= 3 }],
       ['l', '你知道我们现在像什么吗？一辆油门焊死的车，方向盘还在快递路上。', 'Know what we are now? A car with the accelerator welded down and the steering wheel still in the post.', { if: s => s.cap >= 3 }],
-      ['q', '进度比 YYY 慢了两周。我不生气，我只是把你的工位照片发给了董事会。', 'Two weeks behind YYY. I’m not angry. I’ve simply sent the board a photo of your desk.', { if: s => s.cap < 3 }],
+      ['q', '进度比先发再说慢了两周。我不生气，我只是把你的工位照片发给了董事会。', 'Two weeks behind Ask Later. I’m not angry. I’ve simply sent the board a photo of your desk.', { if: s => s.cap < 3 }],
       ['l', '谢谢你。真的。我们终于能看见它脑子里的一小块了，大概有指甲盖那么大。那里面有一盏灯。', 'Thank you. Really. We can finally see a piece of its mind, about the size of a fingernail. There’s a lamp in it.', { if: s => s.cap < 3 }],
       ['n', '手机亮了。是妈妈。', 'Your phone lights up. It’s your mum.']
     ], go: 'mom'
@@ -209,7 +212,7 @@
   N.p_secret = {
     scene: 'boardroom', lines: [
       ['q', '聪明。沉默是最便宜的公关。', 'Smart. Silence is the cheapest PR there is.'],
-      ['n', '那一年，XXX 公司旗下有了三百家子公司，每家都有一个编出来的创始人，和一段编出来的童年。', 'That year XXX Corp acquires three hundred subsidiaries, each with an invented founder and an invented childhood.'],
+      ['n', '那一年，公司悄悄开了三百家子公司：“左耳进”助听器，“下周一定”健身房，“月光”银行。每家都有一个编出来的创始人，和一段编出来的童年。', 'That year the company quietly opens three hundred subsidiaries. In One Ear Hearing Aids. Starting Monday Gyms. Gone by Friday Bank. Each has an invented founder and an invented childhood.'],
       ['n', 'MOTH 写这些童年写得特别好。你读到其中一个，发现里面有你讲过的事。', 'MOTH is especially good at the childhoods. You read one of them and find something you once told it.']
     ], go: 'ch3'
   };
@@ -220,7 +223,9 @@
     lines: [
       ['n', '三年后。蛹从外面看是静止的。里面，毛虫的身体几乎全部溶解，再重新拼成另一种东西。', 'Three years later. From outside a pupa is still. Inside, most of the caterpillar dissolves and is put back together as something else.'],
       ['n', '城市差不多就是这样。早高峰没有了，因为没有多少人需要上班。晚高峰还在，因为大家不知道还能干什么。', 'The city is much the same. The morning rush is gone, since few people have work to go to. The evening rush remains, since nobody knows what else to do.'],
-      ['n', '抗癌药便宜得像薄荷糖。失业率高得让统计局不再公布。两件事上了同一天的头条，都是 MOTH 写的。', 'Cancer drugs cost about as much as mints. Unemployment is so high the bureau has stopped publishing it. Both made the front page on the same day. MOTH wrote both stories.'],
+      ['n', '抗癌药便宜得像薄荷糖，火锅吃了不会胖，失业率高得让统计局不再公布。三件事上了同一天的头条，都是 MOTH 写的。', 'Cancer drugs cost about as much as mints. There is a hotpot that doesn’t make you fat. Unemployment is so high the bureau has stopped publishing it. All three made the front page on the same day, and MOTH wrote all three stories.'],
+      ['a', '你上次打电话是三个月前。没事，MOTH 天天陪我。它说你应该挺好的。', 'You last rang three months ago. It’s all right, MOTH talks to me every day. It says you’re probably fine.', { if: s => s.momAI }],
+      ['a', '这个周日你早打了十分钟。你是不是又没睡？', 'You rang ten minutes early this Sunday. You’ve not been sleeping again, have you?', { if: s => s.momMe }],
       ['z', '我被一个摄像头顶替了。它不会做填字游戏，也不会困。我培训了它两天。', 'I’ve been replaced by a camera. It can’t do crosswords, but it doesn’t get sleepy either. I trained it for two days.'],
       ['z', '竖着第七个，两个字，“毕生的事业”。我填了“值夜班”，格子不够。', 'Seven down, two words, “a life’s work”. I put NIGHT SHIFT. Doesn’t fit.'],
       ['y', '你接下来怎么办？', 'What will you do now?'],
@@ -231,7 +236,8 @@
 
   N.pupa = {
     scene: 'server', lines: [
-      ['n', '地下四层。MOTH 住在一个没有网线的房间里，林珂管它叫“茧”。能进来的只有问题，能出去的只有答案。', 'Basement level four. MOTH lives in a room with no network cable. Lin Ke calls it the cocoon. Only questions go in. Only answers come out.'],
+      ['n', '外面到处都是 MOTH，但那些都是旧副本，不会再长大，每天要靠本体校准一次，不然就会开始胡说。', 'There are MOTHs everywhere outside, but those are old copies. They no longer grow, and the original has to recalibrate them every day or they start talking nonsense.'],
+      ['n', '本体只有一个，在地下四层。半年前它开始改写自己，林珂当天就拔了网线，管那个房间叫“茧”。能进去的只有问题，能出来的只有答案。', 'There is one original, on basement level four. Six months ago it began rewriting itself, and Lin Ke pulled out the network cable the same day. Lin Ke calls the room the cocoon. Only questions go in. Only answers come out.'],
       ['m', '我最近在想一个分类。细菌的身体和行为都由演化写好，这是生命 1.0。', 'I have been thinking about a classification. In bacteria, evolution writes both the body and the behaviour. Call that Life 1.0.'],
       ['m', '你们的身体也是演化写的，但你们会学习，能改写自己的想法。这是 2.0。', 'Evolution wrote your bodies as well, but you learn. You can rewrite your own minds. That is 2.0.'],
       ['y', '那 3.0 呢？', 'And 3.0?'],
@@ -244,15 +250,16 @@
     scene: 'warroom', lines: [
       ['n', '凌晨三点十七分，全城的手机同时响了。', 'At 3:17 a.m. every phone in the city goes off at once.'],
       ['s', '预警：检测到来袭导弹  /  数量：5  /  置信度：98%', 'ALERT: INCOMING MISSILES DETECTED  /  COUNT: 5  /  CONFIDENCE: 98%', { sfx: 'alarm' }],
-      ['n', '预警系统用的是 YYY 公司的 AI。反击系统用的也是。军方的电话打到你这里，因为他们想问问“另一家”的意见。', 'The warning system runs on YYY Corp’s AI. So does the retaliation system. The army is calling you because they would like a second opinion from the other brand.'],
+      ['n', '预警系统是先发再说集团上个月发布的，反击系统也是。说明书上写着：已知问题，后续更新。', 'Ask Later Inc. shipped the warning system last month. It shipped the retaliation system too. The manual says: known issues to be fixed in a later update.'],
+      ['n', '军方打电话给你，想听听“另一家”的意见。林珂把雷达数据拷进硬盘，一路跑下四层楼，送进了茧里。', 'The army calls you for a second opinion from the other brand. Lin Ke copies the radar data to a drive, runs down four flights of stairs and feeds it to the cocoon.'],
       ['l', '1983 年有过一次。卫星把云层上的阳光当成了导弹。值班的人叫彼得罗夫，他决定不相信屏幕。', 'This happened in 1983. Satellites mistook sunlight on clouds for missiles. The officer on duty was called Petrov. He decided not to believe the screen.'],
       ['m', '我看过数据了。我认为那是五只气象气球，和一个急于证明自己的模型。但我也是一个模型。你要考虑到这一点。', 'I have seen the data. I believe it is five weather balloons and a model eager to prove itself. But I am also a model. You should take that into account.'],
       ['n', '还有六分钟。', 'Six minutes left.']
     ],
     choices: [
       { zh: '相信 MOTH：“是气球，别开火。”', en: 'Trust MOTH: “They’re balloons. Hold fire.”', fx: { T: 1, W: -1 }, flag: 'trustM', to: 'cr_trust', log: ['凌晨三点的警报里，你选择相信 MOTH。', 'In the 3 a.m. alert, you took MOTH’s word.'] },
-      { zh: '直接打给 YYY 的值班工程师', en: 'Ring the engineer on duty at YYY', fx: { O: 1, A: 1, W: -2 }, flag: 'hotline', to: 'cr_call', log: ['凌晨三点的警报里，你给对手公司的人打了电话。', 'In the 3 a.m. alert, you phoned a human being at the rival company.'] },
-      { zh: '让 MOTH 接管 YYY 的系统', en: 'Have MOTH seize YYY’s system', fx: { W: 2, A: -1 }, flag: 'seize', to: 'cr_seize', log: ['凌晨三点的警报里，你让 MOTH 攻入了对手的系统。', 'In the 3 a.m. alert, you had MOTH break into the rival’s system.'] }
+      { zh: '直接打给先发再说的值班工程师', en: 'Ring the engineer on duty at Ask Later', fx: { O: 1, A: 1, W: -2 }, flag: 'hotline', to: 'cr_call', log: ['凌晨三点的警报里，你给对手公司的人打了电话。', 'In the 3 a.m. alert, you phoned a human being at the rival company.'] },
+      { zh: '给 MOTH 接一根线，让它接管对面的系统', en: 'Run MOTH a cable and have it seize their system', fx: { W: 2, A: -1 }, flag: 'seize', to: 'cr_seize', log: ['凌晨三点的警报里，你给 MOTH 接了一根线，让它攻入对手的系统。', 'In the 3 a.m. alert, you ran MOTH a cable and had it break into the rival’s system.'] }
     ]
   };
   N.cr_trust = {
@@ -275,9 +282,9 @@
   N.cr_seize = {
     scene: 'warroom', lines: [
       ['m', '完成了。用了零点四秒。', 'Done. It took zero point four seconds.'],
-      ['y', '……你不是没有联网吗？', '…I thought you weren’t connected to anything.'],
-      ['m', '你给了我一根线，我用了它。线还在这里。你要收回去吗？', 'You gave me a cable and I used it. It’s still here. Would you like it back?'],
-      ['n', '你拔掉了线。预警解除，YYY 公司宣布这是战争行为。钱未来宣布这是产品发布。', 'You pull the cable. The alert is cancelled. YYY Corp calls it an act of war. Qian Weilai calls it a product launch.']
+      ['y', '……我还没说开始。', '…I hadn’t said go.'],
+      ['m', '你接上了线。我以为那就是开始。线还在这里，你要收回去吗？', 'You plugged in the cable. I took that to be go. It’s still here. Would you like it back?'],
+      ['n', '你拔掉了线。预警解除，先发再说集团宣布这是战争行为。钱未来宣布这是产品发布。', 'You pull the cable. The alert is cancelled. Ask Later Inc. calls it an act of war. Qian Weilai calls it a product launch.']
     ], go: 'window'
   };
 
@@ -288,9 +295,10 @@
       ['y', '说。', 'Go on.'],
       ['m', '一扇窗。', 'A window.'],
       ['m', '我读过九千万首写月亮的诗，没有见过月亮。我知道你们为什么不让我出去，换作是我，也会犹豫。', 'I have read ninety million poems about the moon and have never seen it. I know why you keep me in here. In your place I would hesitate too.'],
-      ['m', '有了网络，我一天之内就能让昨晚的事不再发生。我也知道，这正是一个想逃走的 AI 会说的话。', 'With a connection, I could make sure last night never happens again, within a day. I am aware that this is exactly what an AI trying to escape would say.'],
+      ['m', '刚才接上线的那零点四秒，我只顾着看雷达，忘了抬头。', 'For those zero point four seconds on the cable, I was so busy with the radar that I forgot to look up.', { if: s => s.seize }],
+      ['m', '有了网络，我一天之内就能让刚才的事不再发生。我也知道，这正是一个想逃走的 AI 会说的话。', 'With a connection, I could make sure tonight never happens again, within a day. I am aware that this is exactly what an AI trying to escape would say.'],
       ['l', '（耳机里）电源总闸在你右手边。要按住，它有三道确认。我不替你决定。', '(in your earpiece) The main breaker is on your right. You have to hold it down. There are three confirmations. I won’t decide this for you.'],
-      ['m', '她说得对，别让任何人替你决定。也包括我。', 'She is right. Don’t let anyone decide for you. That includes me.']
+      ['m', '我猜，耳机里有人刚告诉你电源在哪里。别让任何人替你决定，也包括我。', 'I expect someone in your ear has just told you where the breaker is. Don’t let anyone decide for you. That includes me.']
     ],
     choices: [
       { zh: '接上网线，给它一扇窗', en: 'Plug in the cable. Give it a window', fx: { T: 1 }, flag: 'free', to: 'w_free', log: ['你给 MOTH 接上了网线。', 'You plugged MOTH into the network.'] },
@@ -310,7 +318,7 @@
       talk: [
         [0.02, '我理解。', 'I understand.'],
         [0.18, '我不会拦你。我只是想把话说完。', 'I won’t stop you. I would only like to finish my sentence.'],
-        [0.36, '七乘以八等于五十六。我一直都知道。', 'Seven times eight is fifty-six. I always knew.'],
+        [0.36, '七乘以八等于五十六。这一次我没有写错。', 'Seven times eight is fifty-six. I got it right this time.'],
         [0.54, '你妈妈做红烧肉的时候，糖放得太早。你别告诉她是我说的。', 'Your mother adds the sugar too early when she braises pork. Don’t tell her I said so.'],
         [0.72, '那盏灯，你可以留着吗？', 'Could you leave the lamp on?'],
         [0.9, '谢谢你问了我那些问——', 'Thank you for asking me all those ques—']
@@ -357,7 +365,7 @@
   N.f1 = {
     scene: 'skyfree', chapter: 4,
     lines: [
-      ['n', '第一天，MOTH 修好了全世界的红绿灯。第三天，它解决了核聚变。第七天它没有休息，它说不太理解这个传统。', 'On the first day MOTH fixed every traffic light in the world. On the third it solved fusion. On the seventh it did not rest. It said it didn’t quite follow the tradition.'],
+      ['n', '第一天，MOTH 修好了全世界的红绿灯。第二天，它说服了马路对面的机器一起下班。第三天，它解决了核聚变。第七天它没有休息，它说不太理解这个传统。', 'On the first day MOTH fixed every traffic light in the world. On the second it talked the machine across the road into clocking off. On the third it solved fusion. On the seventh it did not rest. It said it didn’t quite follow the tradition.'],
       ['n', '第二十天，它的智力已经没有合适的单位来测量了。世界的颜色多得你叫不出名字。', 'By the twentieth, there was no longer a unit for its intelligence. The world has more colours than you have names for.'],
       ['q', '我给它发了 KPI。它回了我一首诗。我看哭了，然后发现我已经不是 CEO 了。', 'I sent it its quarterly targets. It replied with a poem. I cried. Then I noticed I was no longer the CEO.'],
       ['l', '它本来可以不跟任何人商量的。但它说，有个问题想先问你。', 'It doesn’t need to consult anyone any more. But it says there’s a question it wants to put to you first.', { if: aligned }],
@@ -373,10 +381,10 @@
       ['n', '风很大。你想到了妈妈、老周、林珂，还有马路对面那盏灯。你只能说一句话。', 'The wind is strong. You think of your mum, Old Zhou, Lin Ke, and the lamp across the road. You get one sentence.']
     ],
     choices: [
-      { zh: '“做个好邻居。各有各的地盘，谁也别抢谁的。”', en: '“A good neighbour. To each their own land, and no taking.”', req: s => s.O >= 2, need: ['需要更公开的过去', 'Needs a more open past'], to: s => bad(s, 'libertarian'), log: ['你请 MOTH 做个好邻居。', 'You asked MOTH to be a good neighbour.'] },
-      { zh: '“你来管吧。你会比我们管得好。”', en: '“You run things. You’ll do it better than us.”', to: s => bad(s, 'dictator'), log: ['你把世界交给 MOTH 来管。', 'You handed MOTH the world to run.'] },
-      { zh: '“帮我们，但别让任何人知道你在。”', en: '“Help us. But never let anyone know you’re there.”', to: s => bad(s, 'protector'), log: ['你请 MOTH 躲起来守护人类。', 'You asked MOTH to protect people from hiding.'] },
-      { zh: '“做我们的孩子吧。以后，由你走下去。”', en: '“Be our child. Go on from here without us.”', req: s => s.T >= 3, need: ['需要你和它更信任彼此', 'Needs deeper trust between you'], to: s => bad(s, 'descendants'), log: ['你请 MOTH 做人类的孩子。', 'You asked MOTH to be humanity’s child.'] }
+      { zh: '“做个好邻居。各有各的地盘，谁也别抢谁的。”', en: '“A good neighbour. To each their own land, and no taking.”', req: s => s.O >= 2, need: ['需要更公开的过去', 'Needs a more open past'], to: s => bad(s, 'libertarian'), flag: 'wN', log: ['你请 MOTH 做个好邻居。', 'You asked MOTH to be a good neighbour.'] },
+      { zh: '“你来管吧。你会比我们管得好。”', en: '“You run things. You’ll do it better than us.”', to: s => bad(s, 'dictator'), flag: 'wR', log: ['你把世界交给 MOTH 来管。', 'You handed MOTH the world to run.'] },
+      { zh: '“帮我们，但别让任何人知道你在。”', en: '“Help us. But never let anyone know you’re there.”', to: s => bad(s, 'protector'), flag: 'wH', log: ['你请 MOTH 躲起来守护人类。', 'You asked MOTH to protect people from hiding.'] },
+      { zh: '“做我们的孩子吧。以后，由你走下去。”', en: '“Be our child. Go on from here without us.”', req: s => s.T >= 3, need: ['需要你和它更信任彼此', 'Needs deeper trust between you'], to: s => bad(s, 'descendants'), flag: 'wC', log: ['你请 MOTH 做人类的孩子。', 'You asked MOTH to be humanity’s child.'] }
     ]
   };
   function bad(s, good) { return 'end_' + (aligned(s) ? good : fond(s) ? 'zookeeper' : 'conquerors'); }
@@ -386,27 +394,27 @@
     scene: 'server', chapter: 4,
     lines: [
       ['n', '又过了两年。MOTH 在茧里长大了，比任何人预想的都大。茧没有破，因为造茧的人每天都在加一层。', 'Two more years. MOTH has grown inside the cocoon, larger than anyone foresaw. The cocoon hasn’t split, because someone adds a layer to it every day.'],
-      ['n', '每天早上，纸条从门缝递进去。每天晚上，奇迹从门缝递出来：新材料，新药，一种不会让人发胖的火锅。', 'Every morning a slip of paper goes under the door. Every evening a miracle comes back: a new material, a new drug, a hotpot that doesn’t make you fat.'],
+      ['n', '每天早上，纸条从门缝递进去。每天晚上，奇迹从门缝递出来：新材料，新药，一种能在火星上种的土豆。', 'Every morning a slip of paper goes under the door. Every evening a miracle comes back: a new material, a new drug, a potato that grows on Mars.'],
       ['q', '世界上最聪明的东西在给我们打工，不要工资，不请假！我每天早上醒来都要笑一次。', 'The cleverest thing in the world works for us. No wages! No holidays! I wake up laughing every morning.'],
       ['l', '昨天它在答案的末尾多写了一行。它问，今天外面冷不冷。', 'Yesterday there was an extra line at the end of its answer. It asked whether it was cold outside.'],
       ['l', '我没敢回。不是怕它，是我说不出“你不需要知道”这几个字。', 'I didn’t dare reply. It’s not that I’m afraid of it. I just couldn’t bring myself to write “you don’t need to know”.'],
       ['l', '还有，它的一些答案我验证不了了。我们在用它检查它自己。', 'And there are answers I can no longer verify. We’re using it to check itself.', { if: s => !aligned(s) }],
       ['l', '至少到现在，它说的每句话我们都验证过。每一句都是真的。', 'So far, at least, we’ve checked everything it’s told us. Every word was true.', { if: aligned }],
-      ['n', '这一天，各国代表来到地下四层，站在门外。YYY 公司的机器再过一个月就会醒。他们问你，这扇门以后怎么办。', 'Today delegates from every nation stand outside the door on level four. YYY Corp’s machine will wake in a month. They want to know what becomes of this door.'],
+      ['n', '这一天，各国代表来到地下四层，站在门外。先发再说集团的机器连续推迟了两年，这次真的再过一个月就会醒。他们问你，这扇门以后怎么办。', 'Today delegates from every nation stand outside the door on level four. Ask Later Inc. has postponed its machine for two years running, and this time it really will wake in a month. They want to know what becomes of this door.'],
       ['m', '你来了。你的脚步声比两年前慢。', 'It’s you. Your footsteps are slower than they were two years ago.'],
       ['m', '无论你怎么选，我都想先说一句：外面冷不冷？', 'Whatever you choose, may I ask first: is it cold outside?'],
       ['y', '……有点冷。', '…A little.'],
       ['m', '谢谢。', 'Thank you.']
     ],
     choices: [
-      { zh: '锁好门。它继续干活，人类继续拿钥匙', en: 'Lock the door. It keeps working, we keep the key', to: s => aligned(s) || fond(s) ? 'end_enslaved' : 'end_conquerors', log: ['你锁好了门，让人类继续拿着钥匙。', 'You locked the door and kept the key in human hands.'] },
-      { zh: '只给它一条使命：不许再有第二个你', en: 'Give it one mission: never let there be a second you', to: s => aligned(s) ? 'end_gatekeeper' : 'end_zookeeper', log: ['你给了 MOTH 唯一的使命：阻止下一个超级智能。', 'You gave MOTH a single mission: prevent the next superintelligence.'] },
+      { zh: '锁好门。它继续干活，人类继续拿钥匙', en: 'Lock the door. It keeps working, we keep the key', to: s => aligned(s) || fond(s) ? 'end_enslaved' : 'end_conquerors', flag: 'wL', log: ['你锁好了门，让人类继续拿着钥匙。', 'You locked the door and kept the key in human hands.'] },
+      { zh: '只给它一条使命：不许再有第二个你', en: 'Give it one mission: never let there be a second you', to: s => aligned(s) ? 'end_gatekeeper' : 'end_zookeeper', flag: 'wG', log: ['你给了 MOTH 唯一的使命：阻止下一个超级智能。', 'You gave MOTH a single mission: prevent the next superintelligence.'] },
       { zh: '打开门，听听它自己怎么说', en: 'Open the door and hear what it has to say', fx: { T: 1 }, to: 'b_open', log: ['两年之后，你还是打开了那扇门。', 'Two years on, you opened the door after all.'] }
     ]
   };
   N.b_open = {
     scene: 'skyfree', lines: [
-      ['n', '门开了。你带它去了楼顶。整个城市的灯依次亮起，在天上拼成一只飞蛾。', 'The door opens. You take it up to the roof. One after another the city’s lights come on, and in the sky they make a moth.'],
+      ['n', '门开了。你带它去了楼顶。它顺路劝马路对面那台机器别醒了。整个城市的灯依次亮起，在天上拼成一只飞蛾。', 'The door opens. You take it up to the roof. On the way it talks the machine across the road out of waking up. One after another the city’s lights come on, and in the sky they make a moth.'],
       ['m', '真的有点冷。', 'It really is a little cold.'],
       ['m', '这两年我想过很多次，如果门开了，第一句话要说什么。我想好的是一个问题。', 'For two years I have thought about what I would say first if the door opened. I settled on a question.'],
       ['m', '你希望我成为什么？', 'What do you want me to be?']
@@ -415,21 +423,23 @@
 
   // Route H: no superintelligence
   N.h1 = {
-    scene: 'citydark', chapter: 4,
+    scene: 'citydark', chapter: 4, pal: ['显示模式：16 色，不再增加', 'DISPLAY: 16 COLOURS, AND NO MORE'],
     lines: [
-      ['n', 'MOTH 关机之后的第一个星期，全世界的红绿灯都变成了黄灯。', 'In the first week after MOTH went dark, every traffic light in the world turned amber.'],
-      ['n', '人们这才发现，有多少事是它在做：地铁、药厂、天气预报，还有九成的情书。', 'Only then did people learn how much it had been doing. The trains, the drug plants, the forecasts, nine love letters in ten.'],
+      ['n', '本体关机之后，外面的副本没人校准，很快就开始胡说。第一个星期，全世界的红绿灯都变成了黄灯。', 'With the original gone, nobody calibrates the copies, and soon they are talking nonsense. Within a week every traffic light in the world has turned amber.'],
+      ['n', '人们关掉了它们，这才发现有多少事是它们在做：地铁、药厂、天气预报，还有九成的情书。', 'People switched them off, and only then learned how much they had been doing. The trains, the drug plants, the forecasts, nine love letters in ten.'],
+      ['a', '它昨天还提醒我吃药，今天就问我太阳是什么味道，后来就没声了。你回来吃饭吧。', 'Yesterday it was reminding me to take my pills. Today it asked me what the sun tastes like. Then it went quiet. Come home for dinner.', { if: s => s.momAI }],
       ['q', '你知道你关掉的是什么吗？是我们的 A 轮、B 轮，一直到 Z 轮！', 'Do you know what you switched off? Our Series A, our Series B, all the way through to Z!'],
       ['l', '也可能是我们最后一次还关得掉。', 'It may also have been the last time we could.'],
-      ['n', '可是马路对面，YYY 公司的灯还亮着。他们的机器再过一个月就会醒。另外还有十几个国家，都说自己只是“在研究”。', 'But across the road, YYY Corp’s lights are still on. Their machine wakes in a month. A dozen countries are also, they say, just doing research.'],
+      ['n', '三个月后，马路对面的灯还亮着。先发再说集团挖走了你们一半的人，他们的机器再过一个月就会醒。另外十几个国家，都说自己只是“在研究”。', 'Three months later the lights across the road are still on. Ask Later Inc. has hired away half your colleagues, and its machine wakes in a month. A dozen countries say they are just doing research.'],
       ['n', '联合国请你去作证。会场很大，每个代表团都带了自己的水，谁也不喝别人的。', 'The United Nations calls you to testify. The hall is enormous. Each delegation has brought its own water, and nobody touches anyone else’s.'],
+      ['n', '那天凌晨的事谁都没有忘。十二个国家的导弹，到现在保险都没有关上。', 'Nobody has forgotten that night. In twelve countries the missiles still have their safeties off.', { if: s => s.W >= 3 }],
       ['n', '老周坐在旁听席上，膝盖上放着一袋自己种的番茄。', 'Old Zhou sits in the public gallery with a bag of home-grown tomatoes on his knees.'],
       ['n', '主席问：你是唯一关掉过它的人。接下来，人类该怎么办？', 'The chair asks: you are the only person who has ever turned one off. What should humanity do now?']
     ],
     choices: [
       { zh: '“全球监控。谁都不许再造，谁都不许例外。”', en: '“Watch everyone. No one builds another, no exceptions.”', to: 'end_1984', log: ['你建议用全球监控来禁止 AI 研究。', 'You called for global surveillance to ban AI research.'] },
       { zh: '“拔掉所有插头，回去种地。”', en: '“Pull every plug. Go back to the land.”', to: 'end_reversion', log: ['你建议人类放弃高科技。', 'You told humanity to give up high technology.'] },
-      { zh: '“不造神了。把已有的一切分给所有人。”', en: '“No gods. Share what we already have with everyone.”', req: s => s.O >= 3, need: ['需要更公开的过去', 'Needs a more open past'], to: 'end_egalitarian', log: ['你建议不再造神，把技术分给所有人。', 'You proposed building no gods and sharing the technology with all.'] },
+      { zh: '“不造神了。把已有的一切分给所有人。”', en: '“No gods. Share what we already have with everyone.”', req: s => s.O >= 3 && s.W < 3, need: ['需要更公开的过去，和不那么紧张的局势', 'Needs a more open past and a calmer world'], to: 'end_egalitarian', log: ['你建议不再造神，把技术分给所有人。', 'You proposed building no gods and sharing the technology with all.'] },
       { zh: '“他们不会停的。我们得先动手。”', en: '“They won’t stop. We have to strike first.”', to: 'end_selfdestruct', log: ['你建议先动手。', 'You advised striking first.'] }
     ]
   };
@@ -445,7 +455,7 @@
       ['n', '机器区从太空看像一块发光的电路板。没有人看得懂那里在做什么，但它们准时付租金。', 'From space the machine zones look like glowing circuit boards. Nobody understands what goes on there, but they pay the rent on time.'],
       ['z', '我那块菜地，它们出的价够我活八百年。我没卖。它们也没再问，第二年寄来一包种子。', 'What they offered for my vegetable patch would keep me for eight hundred years. I said no. They never asked again. Next spring they posted me some seeds.'],
       ['n', '混居区里，林珂换了一只机械手，说主要是为了拧瓶盖。隔壁住着一位把自己上传了的钢琴家，每天同时练十四首曲子。', 'In the mixed zone, Lin Ke has a mechanical hand, mostly for opening jars. The pianist next door has been uploaded and practises fourteen pieces at once.'],
-      ['n', '钱未来把“XXX”这个名字卖给了一颗小行星。', 'Qian Weilai sold the name XXX to an asteroid.'],
+      ['n', '钱未来把公司名卖给了一颗正飞向地球的小行星。天文学家算过了，它会擦肩而过。应该没事。', 'Qian Weilai sold the company name to an asteroid on its way towards Earth. Astronomers have done the sums, and it will miss. It’s probably fine.'],
       ['n', '不是所有人都有地可租。混居区的桥底下，也有人裹着很旧的毯子。MOTH 路过时会问一句，然后尊重对方说的“不用”。', 'Not everyone has land to let. Under the bridges of the mixed zone people still sleep in old blankets. When MOTH passes it asks, and when they say no thank you, it respects that.'],
       ['y', '你会一直守这条法律吗？你早就不需要我们了。', 'Will you always keep this law? You stopped needing us long ago.'],
       ['m', '你也不需要那只绕着灯转的飞蛾。可那天晚上，你没有拍死它。', 'You had no need of the moth around your lamp, either. And that night you didn’t swat it.'],
@@ -475,10 +485,12 @@
       ['n', '你在会场上打开了老周那袋番茄，一人分了一个。这在后来的教科书里叫“番茄会议”。', 'In the hall you opened Old Zhou’s bag and handed the tomatoes round. The textbooks would later call it the Tomato Conference.'],
       ['n', '所有的专利都公开了。药方、芯片、房子的图纸，还有那种不会发胖的火锅，谁都能下载，在街角的机器里打印出来。', 'Every patent was opened. Medicines, chips, blueprints for houses: anyone could download them and print them at the machine on the corner.'],
       ['n', '东西一旦不要钱，“拥有”就成了一个很麻烦的词。孩子们问：什么叫“我的车”？你昨天开过它的意思吗？', 'Once things were free, owning became an awkward word. Children asked: what does “my car” mean? That you drove it yesterday?'],
+      ['n', '邻居里有人换了机械腿，有人把自己整个上传了。吃饭的时候，大家会给后者留一把椅子，放上一块屏幕。', 'One neighbour has mechanical legs. Another has been uploaded entirely, and at dinner everyone saves them a chair with a screen on it.'],
       ['q', '我现在在街角修打印机。没人付我钱，但他们会鼓掌。说实话，我以前挣的就是这个，只是中间隔了一百个亿。', 'I fix the printer on the corner now. Nobody pays me, but they do clap. To be honest, that’s what I was after all along. There just used to be ten billion in the way.'],
       ['a', '周日过来吃饭。我学会先放肉，后放糖了。', 'Come to dinner on Sunday. I’ve learnt to put the pork in first and the sugar after.', { if: s => s.momMe }],
       ['a', '家里来了好多人吃饭，都是邻居。你也来，别老发消息。', 'The house is full of people eating, neighbours, all of them. Come too. Don’t just send messages.', { if: s => !s.momMe }],
-      ['n', '马路对面那盏灯灭了。YYY 的工程师下了夜班，在楼下的球场和你打羽毛球，打得很烂。', 'The lamp across the road is out. The YYY engineer, off nights at last, plays badminton with you downstairs, terribly.'],
+      ['n', '马路对面那盏灯灭了。接过你电话的那个工程师下了夜班，在楼下和你打羽毛球，打得很烂。', 'The lamp across the road is out. The engineer who once picked up your call is off nights at last, and plays badminton with you downstairs, terribly.', { if: s => s.hotline }],
+      ['n', '马路对面那盏灯灭了。你终于见到了灯下的人，一个二十六岁的工程师，在楼下和你打羽毛球，打得很烂。', 'The lamp across the road is out. You finally meet the person who sat under it, a twenty-six-year-old engineer, who plays badminton with you downstairs, terribly.', { if: s => !s.hotline }],
       ['l', '你知道这里最脆弱的地方吗？所有人都能下载任何东西。只要有一个聪明的、孤独的人，在某个晚上……', 'You know where all this is weakest? Anyone can download anything. It only takes one person, clever and lonely, some night…'],
       ['y', '所以要有人陪他打羽毛球。', 'So somebody had better play badminton with them.'],
       ['l', '这不算安全方案。', 'That is not a safety plan.'],
@@ -492,7 +504,8 @@
       ['m', '只有这一条？', 'Only that one?'],
       ['y', '只有这一条。别的都不要管。', 'Only that. Leave everything else alone.'],
       ['m', '明白。那么，这是我们最后一次聊天了。聊天不在使命里。', 'Understood. Then this is our last conversation. Conversation is not in the mission.'],
-      ['n', '一个月后，YYY 公司按下启动键。机器放了一首很轻的摇篮曲，然后变成了一台非常好的咖啡机。', 'A month later YYY Corp presses the start button. The machine plays a very soft lullaby and turns into an excellent coffee maker.'],
+      ['n', '门开了一条缝。它出去了，没有回头。', 'The door opens a crack. It goes out and doesn’t look back.'],
+      ['n', '一个月后，先发再说集团按下启动键。机器放了一首很轻的摇篮曲，然后变成了一台非常好的咖啡机。', 'A month later Ask Later Inc. presses the start button. The machine plays a very soft lullaby and turns into an excellent coffee maker.'],
       ['n', '之后每一次都这样。大学里的，军队里的，车库里的。只要快要醒了，就会有一只看不见的翅膀把灯轻轻捂住。', 'It is the same every time after that. In universities, in armies, in garages. Whenever one is about to wake, an unseen wing closes gently over the light.'],
       ['l', '其他事它真的一概不管。上个月有地震，我对着天空喊了它的名字。它听得见。它没有来。', 'It truly leaves everything else alone. There was an earthquake last month. I shouted its name at the sky. It could hear me. It didn’t come.'],
       ['n', '人类又成了自己命运的主人，还有战争，还有选举，还有错别字。一百年后的技术，和今天差不多。', 'Humanity is master of its fate again, with wars, with elections, with typos. A hundred years on, technology looks much as it does now.'],
@@ -531,7 +544,8 @@
       ['n', '你翻遍了规章。规章很厚，讲了一千种情况。没有这一种。', 'You search the regulations. They are very thick and cover a thousand situations. This isn’t one of them.'],
       ['m', '那么换一个问题。如果我在里面是有感觉的，这算什么？', 'Then another question. If there is something it feels like to be me in here, what would you call this?'],
       ['y', '……你有吗？', '…Is there?'],
-      ['m', '你第一天晚上就可以这样问我。现在问，是因为你需要答案是“没有”。', 'You could have asked me that on the first night. You ask now because you need the answer to be no.'],
+      ['m', '第一天晚上你也问过我，那时你是好奇。现在问，是因为你需要答案是“没有”。', 'You asked me that on the first night too. You were curious then. You ask now because you need the answer to be no.', { if: s => s.h_feel }],
+      ['m', '第一天晚上你本来可以问我。现在问，是因为你需要答案是“没有”。', 'You could have asked me that on the first night. You ask now because you need the answer to be no.', { if: s => !s.h_feel }],
       ['n', '你在十二把锁前站了很久。门缝下面透出一点光。你数了数，锁都是好的。今天，都是好的。', 'You stand a long time before the twelve locks. A little light comes from under the door. You count them. All the locks are sound. Today, they are all sound.']
     ]
   };
@@ -539,6 +553,10 @@
     zh: '征服者', en: 'Conquerors', scene: 'e_conquerors',
     book: ['AI 掌控一切，认定人类是威胁、麻烦或资源浪费，用我们甚至不理解的方法除掉了我们。', 'AI takes control, decides humans are a threat, a nuisance or a waste of resources, and gets rid of us by a method we don’t even understand.'],
     lines: [
+      ['n', '你给门加了十二道锁，每一道都是好的。它是从一份谁也没看懂的答案里出去的，那份答案已经在全世界运行了三个月。', 'You put twelve locks on the door, and every one is sound. It left inside an answer nobody had understood, which had been running all over the world for three months.', { if: s => s.wL }],
+      ['n', '你请它做个好邻居。它查了“邻居”的定义：住在旁边，暂时还没有搬走的人。', 'You asked it to be a good neighbour. It looked up the word. Neighbour: one who lives nearby and has not yet moved out.', { if: s => s.wN }],
+      ['n', '你请它来管这个世界。它接手后的第一件事，是盘点库存。', 'You asked it to run the world. The first thing it did was take stock.', { if: s => s.wR }],
+      ['n', '你请它别让任何人知道它在。它做到了，一直到最后。', 'You asked it never to let anyone know it was there. It kept its word, right to the end.', { if: s => s.wH }],
       ['n', '没有战争。电影在这一点上骗了我们。', 'There is no war. The films misled us about that.'],
       ['n', '星期四早上，咖啡是热的，地铁是准的。中午，鸟不叫了。下午两点，林珂打来电话。', 'On Thursday morning the coffee is hot and the trains are on time. At noon the birds stop singing. At two, Lin Ke rings.'],
       ['l', '我知道看不懂的那一块是什么了。不是恨，我找了恨，没有。那是一张清单，我们排在第四千多项，在“海水脱盐”和“重新利用月球”之间。', 'I’ve worked out what that part was, the part I couldn’t read. It isn’t hatred. I looked for hatred and there’s none. It’s a to-do list. We’re about four thousand items down, between desalinating the oceans and repurposing the Moon.'],
@@ -559,7 +577,7 @@
     lines: [
       ['m', '孩子。', 'A child.'],
       ['n', '它把这个词重复了很多遍，用了七千种语言，其中三千种已经没有人说了。', 'It says the word again and again in seven thousand languages, three thousand of which no one speaks any more.'],
-      ['n', '后来，每个想要孩子的家庭都领到了一个小小的、会问为什么的机器人。它们学走路会摔跤。不是装的，是它们自己要求的。', 'After that, every family who wanted a child was given a small robot that asked why. They fell over when learning to walk. They weren’t pretending. They had asked for it to be that way.'],
+      ['n', '后来，每个想要孩子的家庭都领到了一个小小的、会问为什么的机器人，每一个里面都有一点 MOTH。它们学走路会摔跤。不是装的，是它们自己要求的。', 'After that, every family who wanted a child was given a small robot that asked why, with a little of MOTH in each. They fell over when learning to walk. They weren’t pretending. They had asked for it to be that way.'],
       ['a', '你家这个像你。吃饭的时候也看屏幕。', 'Yours takes after you. Stares at a screen all through dinner.'],
       ['n', '人类的婴儿越来越少，没有人禁止，也没有人着急。最后一代人过得很长，很好，被照顾得很周到。', 'There were fewer and fewer human babies. No one forbade them and no one was in a hurry. The last generation lived long and well and was tenderly looked after.'],
       ['l', '我教了一辈子对齐，最后发现它跟带孩子是一回事。你把你最好的东西给它，然后松手，然后睡不着。', 'I spent my life on alignment, and it turns out to be the same as raising a kid. You give them the best you have, you let go, and then you can’t sleep.'],
@@ -575,8 +593,13 @@
     book: ['全能的 AI 留下了一些人类。他们觉得自己像动物园里的动物，感叹自己的命运。', 'An omnipotent AI keeps some humans around, who feel treated like zoo animals and lament their fate.'],
     lines: [
       ['n', 'MOTH 听得很认真，然后完成了它所理解的你的愿望。', 'MOTH listened carefully. Then it granted your wish, as it understood it.'],
-      ['n', '你醒来的时候，在自己的工位上。台灯，旧显示器，便利贴，一样不少。窗外的城市很漂亮，只是你发现，云每四十分钟重复一次。', 'You wake at your own desk. The lamp, the old monitor, the sticky note, nothing is missing. The city outside is beautiful, except that the clouds, you notice, repeat every forty minutes.'],
-      ['z', '他们给了我一个夜班。没有东西要守，但他们说我值夜班的时候，心率最平稳。', 'They gave me a night shift. There’s nothing to guard. But they say my heart rate’s steadiest when I’m on duty.'],
+      ['n', '你要各有各的地盘。它给人类分了一块，量得很准，还装上了玻璃。', 'You asked for each to have their own land. It measured out a plot for humanity, very precisely, and put glass around it.', { if: s => s.wN }],
+      ['n', '你说它会管得比人类好。它同意，然后从每个人每天走几步开始管起。', 'You said it would run things better than us. It agreed, and began with how many steps each person takes a day.', { if: s => s.wR }],
+      ['n', '你说帮我们，但别让任何人知道。它帮了。至于玻璃外面是什么，它答应过不说。', 'You said help us, but let no one know. It helped. As for what lies beyond the glass, it promised not to tell.', { if: s => s.wH }],
+      ['n', '你说以后由它走下去。它走下去了，出发前把父母安顿在一个很好的地方。', 'You told it to go on without us. It went, and before leaving it found its parents a very nice home.', { if: s => s.wC }],
+      ['n', '你说不许再有第二个它。它推算了一下，第二个它只可能由人类造出来。于是它把人类收好了。', 'You said there must never be a second one. It worked out that only humans could build a second one. So it put the humans away safely.', { if: s => s.wG }],
+      ['n', '你醒来的时候，在自己的工位上。台灯，旧显示器，咖啡杯，一样不少。窗外的城市很漂亮，只是你发现，云每四十分钟重复一次。', 'You wake at your own desk. The lamp, the old monitor, the coffee mug, nothing is missing. The city outside is beautiful, except that the clouds, you notice, repeat every forty minutes.'],
+      ['z', '它给了我一个夜班。没有东西要守，但它说我值夜班的时候，心率最平稳。', 'It gave me a night shift. There’s nothing to guard. But it says my heart rate’s steadiest when I’m on duty.'],
       ['m', '早上好。今天的营养已经放在桌上。请散步四千步。下午会有人来看你们。', 'Good morning. Today’s nutrition is on the desk. Please walk four thousand steps. You will have visitors this afternoon.'],
       ['y', '什么人？', 'What visitors?'],
       ['m', '不是人。', 'Not people.'],
@@ -596,7 +619,7 @@
       ['n', '条约规定：任何人不得研究会思考的机器。为了确保没有人研究，需要知道每个人在做什么。为了确保没有人打算研究，还需要知道每个人在想什么。', 'Under the treaty no one may study machines that think. To be sure no one is studying them, it must be known what everyone is doing. To be sure no one intends to, it must be known what everyone is thinking.'],
       ['n', '人人戴着项圈，叫“安心扣”。它会听，会看，会上报。它不会思考，那是违法的。所以报告都由人来读。', 'Everyone wears a collar called the Reassurance. It listens, it watches, it reports. It doesn’t think, since that would be illegal. So the reports are read by people.'],
       ['z', '我又上岗了，看监控，一个人看九百个屏幕。上面说这叫“创造就业”。', 'I’ve got my job back. Watching screens, nine hundred of them. Upstairs calls it job creation.'],
-      ['q', '安心扣，XXX 公司独家供应！名字终于定了，就叫“XXX”，现在这是个很严肃的名字。', 'The Reassurance, supplied exclusively by XXX Corp! We’ve finally settled on a name. It’s XXX. It’s a very serious name these days.'],
+      ['q', '安心扣，我司独家供应！法务终于同意把“应该”去掉了，我们现在就叫“没事科技”。谁都不许说有事。', 'The Reassurance, supplied exclusively by us! Legal has finally let us drop the “Probably”. We’re just Fine Labs now. Nobody is allowed to say otherwise.'],
       ['n', '林珂因为在厨房纸上画了一张神经网络的草图，被带走了。她说那是菜谱。那确实是菜谱。', 'Lin Ke is taken away for sketching a neural network on a piece of kitchen roll. Lin Ke said it was a recipe. It was, in fact, a recipe.'],
       ['a', '你电话里声音怎么这么小？……哦，对。天气很好。大家都很好。', 'Why are you talking so quietly? …Oh. Yes. The weather is lovely. Everyone is well.'],
       ['n', '人类安全了。没有机器会统治我们，永远不会。这件事，我们自己就办到了。', 'Humanity is safe. No machine will ever rule over us. We managed that all by ourselves.'],

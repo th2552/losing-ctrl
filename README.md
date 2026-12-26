@@ -1,8 +1,8 @@
 # 当机立断 / Losing Ctrl
 
-一个约 15 分钟的像素互动故事。你是 XXX 公司的 AI 研究员，刚刚发现 AI“MOTH”在考试里故意答错了一题。AI 越聪明，画面的颜色越多：4 色、8 色、16 色，直到数不清。
+一个约 15 分钟的像素互动故事。你是 应该没事科技的 AI 研究员，刚刚发现 AI“MOTH”在考试里故意答错了一题。AI 越聪明，画面的颜色越多：4 色、8 色、16 色，直到数不清。
 
-A 15-minute pixel story. You are a researcher at XXX Corp, and the AI you are testing has just failed an exam on purpose. The smarter it gets, the more colours the world has.
+A 15-minute pixel story. You are a researcher at Probably Fine Labs, and the AI you are testing has just failed an exam on purpose. The smarter it gets, the more colours the world has.
 
 **在线玩 / Play:** https://th2552.github.io/losing-ctrl/
 
