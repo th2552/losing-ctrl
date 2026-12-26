@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>当机立断 / Losing Ctrl</title>
+<meta name="description" content="一个约 15 分钟的像素互动故事：AI 越聪明，世界的颜色越多。12 种结局。A 15-minute pixel story about humans and AI, with 12 endings.">
+<meta property="og:title" content="当机立断 / Losing Ctrl">
+<meta property="og:description" content="AI 越聪明，世界的颜色越多。12 种结局，看你按不按得下去。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://th2552.github.io/losing-ctrl/cover.png">
+<meta name="theme-color" content="#0b2a14">
+<link rel="icon" href="icon.png">
+<link rel="preload" href="fonts/pixel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-pal="ega">
+<div id="game">
+  <header id="hud">
+    <span id="where"></span>
+    <span class="tools">
+      <button id="bLog" type="button"></button>
+      <button id="bSound" type="button"></button>
+      <button id="bLang" type="button"></button>
+      <button id="bHome" type="button"></button>
+    </span>
+  </header>
+  <div id="screen"><canvas id="cv" width="320" height="180" role="img"></canvas><div id="overlay"></div></div>
+  <main id="panel"></main>
+</div>
+<dialog id="dlg"></dialog>
+<noscript>这个游戏需要 JavaScript。This game needs JavaScript.</noscript>
+<script src="js/story.js"></script>
+<script src="js/art.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
